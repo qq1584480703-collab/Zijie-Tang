@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>STAMP-C | HCC 12-month recurrence risk calculator</title>
+  <meta name="description" content="STAMP-C research calculator for recurrence within 12 months after R0 HCC resection, using six routine clinical and pathological variables. No patient inputs are transmitted or stored.">
+  <link rel="icon" href="data:,">
+  <style>
+:root{font-family:Arial,"Microsoft YaHei",sans-serif;color:#1c2c40;background:#f4f6f9;font-synthesis:none;line-height:1.5;font-size:16px}*{box-sizing:border-box}body{margin:0}.page{max-width:1160px;margin:auto;padding:28px 36px 24px}.masthead{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:1.7px;color:#53677c}.mark{display:flex;align-items:center;justify-content:center;width:43px;height:36px;color:white;background:#204d78;border-radius:5px;font-size:13px;font-weight:700;letter-spacing:1px}.badge{margin-left:auto;border:1px solid #cbd5df;border-radius:20px;padding:4px 12px;color:#485e73;letter-spacing:.4px}.intro{padding:25px 0 24px;max-width:780px}.eyebrow{font-size:11px;letter-spacing:1.7px;color:#427298;font-weight:700;margin:0 0 8px}h1{font-size:35px;line-height:1.16;letter-spacing:-1px;margin:0 0 12px;font-weight:700}.desktop-break{display:none}.lead{font-size:15px;line-height:1.6;color:#536477;margin:0;max-width:740px}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:22px;align-items:start}.panel{background:#fff;border:1px solid #dce3eb;border-radius:10px;padding:24px}.section-heading{display:flex;align-items:flex-start;gap:11px}.step{display:flex;align-items:center;justify-content:center;background:#e9f0f7;color:#204d78;border-radius:50%;font-size:12px;font-weight:700;width:27px;height:27px;flex-shrink:0}h2{font-size:17px;line-height:1.35;margin:0 0 3px}.section-heading p{font-size:12px;color:#687a8b;margin:0}h3{font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:#557087;margin:22px 0 11px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields label{display:block;font-size:12px;font-weight:700;color:#35495f;min-width:0}.unit{font-weight:400;font-size:11px;color:#6e8091;margin-left:3px}input,select{display:block;width:100%;height:42px;border:1px solid #cbd5e0;border-radius:5px;background:white;padding:8px 11px;font-size:14px;color:#1c2c40;margin-top:6px;font-family:inherit}input:focus,select:focus{outline:2px solid #94b6d5;outline-offset:1px}small{display:block;font-weight:400;font-size:10px;line-height:1.5;color:#778696;margin-top:4px}.actions{display:flex;align-items:center;gap:13px;margin-top:23px}.actions button{font-family:inherit;font-size:13px;cursor:pointer;border-radius:5px;height:43px;padding:0 17px}.primary{background:#204d78;border:1px solid #204d78;color:white;min-width:170px;display:flex;justify-content:space-between;align-items:center;gap:22px;font-weight:700}.primary:hover{background:#153d64}.secondary{background:white;border:1px solid #d5dde6;color:#5a6c7d}.results-column{display:grid;gap:18px}.result-panel{border-top:3px solid #204d78}.risk-value{font-size:64px;letter-spacing:-3px;line-height:1.1;margin:24px 0 5px;color:#204d78;font-weight:700}.result-status{margin:0 0 18px;font-size:12px;color:#6b7c8d;min-height:18px}.risk-track{height:7px;background:#e9eef4;border-radius:10px;position:relative;margin-top:10px;overflow:visible}#risk-fill{height:7px;background:#2f6a9c;border-radius:10px;width:0;transition:width .2s}.threshold-marker{position:absolute;left:25%;top:-3px;height:13px;border-left:1px solid #51677c}.track-labels{display:flex;justify-content:space-between;font-size:10px;color:#76899b;margin-top:5px}.group{display:inline-block;font-size:11px;border:1px solid #d0deeb;border-radius:4px;background:#f0f5fa;padding:5px 9px;margin:15px 0 2px}.threshold-note{font-size:10px;color:#768496;line-height:1.6;margin:16px 0 0}.model-panel h2{font-size:14px}.evidence{display:flex;gap:28px;margin:13px 0 14px}.evidence strong{font-size:23px;display:block;line-height:1.3;font-weight:600}.evidence span{font-size:10px;color:#738395}.calibration-note{border-top:1px solid #e5eaf0;padding-top:13px;font-size:11px;line-height:1.65;color:#667889;margin:0}.calibration-note strong{font-weight:600;color:#43566b}.use-note{padding:19px 0 15px}.use-note h2{font-size:12px;color:#4c6075}.use-note p{font-size:11px;line-height:1.65;color:#718192;margin:5px 0 0;max-width:1010px}footer{border-top:1px solid #dce3eb;padding-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#7a8a99}.error,.range-warning{padding:9px 11px;border:1px solid #d8b7b2;background:#fff6f4;color:#89473e;font-size:11px;border-radius:4px}.error{margin-top:15px}[hidden]{display:none!important}@media(max-width:760px){.page{padding:18px 18px 22px}.masthead{font-size:9px;gap:8px;letter-spacing:1px}.badge{padding:3px 8px}.intro{padding:24px 0 20px}h1{font-size:29px;letter-spacing:-.6px}.lead{font-size:13px}.workspace{grid-template-columns:1fr;gap:16px}.panel{padding:20px}.fields{gap:14px}h2{font-size:16px}.results-column{gap:15px}.risk-value{font-size:57px;margin-top:20px}.model-panel .evidence{gap:45px}footer{display:block}footer span{display:block;margin-bottom:4px}.use-note{padding-top:17px}}@media(max-width:360px){.fields{grid-template-columns:1fr}.masthead>span:nth-child(2){font-size:8px}.primary{min-width:155px}}
+
+</style>
+  
+</head>
+<body>
+  <main class="page">
+    <header class="masthead"><span class="mark" aria-hidden="true">HCC</span><span>STAMP-C RESEARCH CALCULATOR</span><span class="badge">Research use</span></header>
+    <section class="intro"><p class="eyebrow">POSTOPERATIVE RISK ASSESSMENT</p><h1>12-month recurrence<br class="desktop-break"> after R0 HCC resection</h1><p class="lead">A six-variable model using routine preoperative information and surgical pathology. The prediction horizon starts on the date of surgery.</p></section>
+    <div class="workspace">
+      <section class="panel inputs" aria-labelledby="input-title">
+        <div class="section-heading"><span class="step">1</span><div><h2 id="input-title">Enter clinical information</h2><p>Use the measurements and definitions below.</p></div></div>
+        <form id="risk-form" autocomplete="off">
+          <h3>Preoperative information</h3>
+          <div class="fields">
+            <label>Prealbumin <span class="unit">mg/L</span><input id="preALB" name="preALB" type="number" min="0.1" step="any" value="200" required><small>Observed training range: 53–412 mg/L</small></label>
+            <label>Largest tumour diameter <span class="unit">mm</span><input id="TumourSize" name="TumourSize" type="number" min="0.1" step="any" value="45" required><small>Preoperative imaging; range: 10–250 mm</small></label>
+            <label>AFP <span class="unit">ng/mL</span><select id="AFP400" name="AFP400"><option value="0">Below 400</option><option value="1">400 or above</option></select></label>
+          </div>
+          <h3>Surgical and pathological information</h3>
+          <div class="fields">
+            <label>Closest resection margin<select id="Margin1cm" name="Margin1cm"><option value="0">1 cm or wider</option><option value="1">Less than 1 cm</option></select></label>
+            <label>Tumour encapsulation<select id="TumourEncapsulation" name="TumourEncapsulation"><option value="1">Complete</option><option value="2">Incomplete</option></select></label>
+            <label>Satellite nodules<select id="Satellite" name="Satellite"><option value="0">Absent</option><option value="1">Present</option></select><small>Postoperative pathological assessment</small></label>
+          </div>
+          <div id="input-error" class="error" role="alert" hidden></div>
+          <div class="actions"><button class="primary" type="submit">Calculate risk <span aria-hidden="true">→</span></button><button type="reset" class="secondary">Reset</button></div>
+        </form>
+      </section>
+      <aside class="results-column">
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="section-heading"><span class="step">2</span><div><h2 id="result-title">Predicted recurrence risk</h2><p>Within 12 months after surgery</p></div></div>
+          <div aria-live="polite" aria-atomic="true"><div id="risk-value" class="risk-value">—</div><p id="result-status" class="result-status">Enter the six variables and calculate.</p><div class="risk-track" aria-hidden="true"><div id="risk-fill"></div><span class="threshold-marker"></span></div><div class="track-labels"><span>0%</span><span>100%</span></div><p id="risk-group" class="group" hidden></p><p id="range-warning" class="range-warning" hidden></p></div>
+          <p class="threshold-note">The 25% cutoff is a fixed research grouping rule. An intervention threshold has not been established.</p>
+        </section>
+        <section class="panel model-panel"><h2>Model context</h2><div class="evidence"><div><strong>0.818</strong><span>Validation AUC</span></div><div><strong>613</strong><span>Validation patients</span></div></div><p class="calibration-note">Calibration needs further evaluation: mean predicted risk was <strong>27.5%</strong>, compared with an observed recurrence proportion of <strong>33.9%</strong>.</p></section>
+      </aside>
+    </div>
+    <section class="use-note"><h2>Intended use</h2><p>For research assessment after R0 resection when surgical and pathological information is available. Three short-followed patients were censored in supplementary competing-risk evaluation; binary evaluation includes ascertainable outcomes only. Clinical decisions require clinical assessment and further model evaluation. This tool is not a medical device or a substitute for professional judgement.</p><p>Calculations run entirely in your browser. The calculator does not request patient identifiers, transmit entered values, use analytics, or store your inputs. The hosting service may process standard connection logs. Clear or reset the form after use on a shared device.</p></section>
+    <footer><span>Six-variable logistic model · R0 version 2026-10-21</span><span>Outcome: recurrence, 12 months from surgery</span></footer>
+  </main>
+<script>
+window.HCC_MODEL_SPEC = {
+  "model_version": "R0_logistic6_20261021",
+  "source_model_sha256": "d60b5acd4862a76ff750042de3a8c1d583a6a757ab148fe0f54db50a89011971",
+  "variables": [
+    "Margin1cm",
+    "preALB",
+    "TumourEncapsulation",
+    "Satellite",
+    "TumourSize",
+    "AFP400"
+  ],
+  "intercept": -2.33615396335482,
+  "coefficients": {
+    "Margin1cm": 0.9889137909129512,
+    "preALB": -0.006609741265051433,
+    "TumourEncapsulation": 0.4907993555473088,
+    "Satellite": 0.5752571873325676,
+    "TumourSize": 0.011056700514620451,
+    "AFP400": 0.6324555893422192
+  },
+  "research_threshold": 0.25,
+  "training_observed_ranges": {
+    "Margin1cm": [
+      0.0,
+      1.0
+    ],
+    "preALB": [
+      53.0,
+      412.0
+    ],
+    "TumourEncapsulation": [
+      1.0,
+      2.0
+    ],
+    "Satellite": [
+      0.0,
+      1.0
+    ],
+    "TumourSize": [
+      10.0,
+      250.0
+    ],
+    "AFP400": [
+      0.0,
+      1.0
+    ]
+  },
+  "coding": {
+    "Margin1cm": "1=<1 cm; 0=>=1 cm",
+    "preALB": "preoperative, mg/L",
+    "TumourEncapsulation": "1=complete; 2=incomplete",
+    "Satellite": "0=absent; 1=present, pathology",
+    "TumourSize": "preoperative imaging, mm",
+    "AFP400": "0=<400; 1=>=400 ng/mL"
+  },
+  "intended_use": "Research assessment after R0 hepatectomy/pathology; recurrence before death within 12 months from surgery",
+  "deployment_status": "Browser-only static calculator prepared for public hosting",
+  "validation_caveat": "R0 validation, ascertainable binary outcome: n=613; predicted 27.47%, observed 33.93%. Historical preprocessing limitations remain.",
+  "coding_review_date": "2026-10-22"
+};
+
+</script>
+<script>
+/* Same raw-unit formula as the saved six-variable logistic model. */
+(()=>{
+  'use strict';
+  const spec=window.HCC_MODEL_SPEC;
+  function predict(values){
+    let lp=spec.intercept; const warnings=[];
+    const levels={Margin1cm:[0,1],TumourEncapsulation:[1,2],Satellite:[0,1],AFP400:[0,1]};
+    for(const name of spec.variables){
+      const raw=values[name];
+      if(raw===null||raw===undefined||raw==='') throw new Error('Please complete all six variables.');
+      const value=Number(raw);
+      if(!Number.isFinite(value)) throw new Error('All inputs must be finite numbers.');
+      if(levels[name]&&!levels[name].includes(value)) throw new Error('Invalid category for '+name+'.');
+      if(['preALB','TumourSize'].includes(name)&&value<=0) throw new Error('Measurements must be positive. Check the unit.');
+      const [lo,hi]=spec.training_observed_ranges[name];
+      if(value<lo||value>hi) warnings.push(name);
+      lp+=spec.coefficients[name]*value;
+    }
+    if(!Number.isFinite(lp)) throw new Error('Please check the input measurements.');
+    const p=lp>=0?1/(1+Math.exp(-lp)):Math.exp(lp)/(1+Math.exp(lp));
+    return {probability:p,linearPredictor:lp,group:p>=spec.research_threshold?'Higher':'Lower',warnings};
+  }
+  window.HCCCalculator={predict,spec};
+  const form=document.getElementById('risk-form');
+  form.addEventListener('submit',event=>{
+    event.preventDefault(); const error=document.getElementById('input-error'); error.hidden=true;
+    try{
+      const values=Object.fromEntries(spec.variables.map(name=>[name,document.getElementById(name).value]));
+      const result=predict(values);
+      document.getElementById('risk-value').textContent=(100*result.probability).toFixed(1)+'%';
+      document.getElementById('result-status').textContent='Predicted probability of recurrence';
+      document.getElementById('risk-fill').style.width=(100*result.probability)+'%';
+      const group=document.getElementById('risk-group');group.textContent=result.group+' predicted-risk group';group.hidden=false;
+      const warning=document.getElementById('range-warning');
+      warning.hidden=result.warnings.length===0;
+      warning.textContent='Input outside the observed training range. Interpret this estimate cautiously.';
+    }catch(problem){error.textContent=problem.message;error.hidden=false;}
+  });
+  form.addEventListener('reset',()=>{
+    document.getElementById('risk-value').textContent='—';
+    document.getElementById('result-status').textContent='Enter the six variables and calculate.';
+    document.getElementById('risk-fill').style.width='0%';
+    for(const id of ['risk-group','range-warning','input-error']) document.getElementById(id).hidden=true;
+  });
+})();
+
+</script>
+</body>
+</html>
